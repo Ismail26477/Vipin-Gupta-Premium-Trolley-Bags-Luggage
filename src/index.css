@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 210 20% 18%;
+
+    --card: 36 30% 99%;
+    --card-foreground: 210 20% 18%;
+
+    --popover: 36 30% 99%;
+    --popover-foreground: 210 20% 18%;
+
+    --primary: 36 25% 22%;
+    --primary-foreground: 36 33% 97%;
+
+    --secondary: 36 10% 90%;
+    --secondary-foreground: 210 20% 18%;
+
+    --muted: 36 15% 93%;
+    --muted-foreground: 210 8% 50%;
+
+    --accent: 38 55% 55%;
+    --accent-foreground: 36 25% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 20% 88%;
+    --input: 36 20% 88%;
+    --ring: 38 55% 55%;
+
+    --radius: 0.75rem;
+
+    --gold: 38 55% 55%;
+    --gold-light: 38 45% 72%;
+    --gold-dark: 38 65% 38%;
+    --navy: 210 25% 22%;
+    --navy-deep: 210 30% 14%;
+    --navy-light: 210 18% 32%;
+    --cream: 36 33% 96%;
+    --cream-dark: 36 20% 90%;
+    --surface: 36 25% 98%;
+    --warm: 30 20% 94%;
+    --champagne: 38 30% 88%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-border/40 shadow-lg;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+  }
+
+  .gold-gradient-soft {
+    background: linear-gradient(135deg, hsl(var(--gold) / 0.15), hsl(var(--gold-light) / 0.08));
+  }
+
+  .cream-gradient {
+    background: linear-gradient(180deg, hsl(var(--cream)), hsl(var(--background)));
+  }
+
+  .warm-gradient {
+    background: linear-gradient(135deg, hsl(var(--warm)), hsl(var(--cream)), hsl(var(--champagne) / 0.3));
+  }
+
+  .navy-gradient {
+    background: linear-gradient(135deg, hsl(var(--navy-deep)), hsl(var(--navy)), hsl(var(--navy-light)));
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .scroll-progress {
+    @apply fixed top-0 left-0 h-[2px] z-[100];
+    background: linear-gradient(90deg, hsl(var(--gold-dark)), hsl(var(--gold)), hsl(var(--gold-light)));
+  }
+
+  .luxury-shadow {
+    box-shadow: 0 20px 60px -15px hsl(var(--gold) / 0.12), 0 10px 30px -10px hsl(var(--navy) / 0.06);
+  }
+
+  .soft-shadow {
+    box-shadow: 0 4px 30px hsl(var(--navy) / 0.04), 0 1px 3px hsl(var(--navy) / 0.06);
+  }
+
+  .elegant-border {
+    border: 1px solid hsl(var(--champagne));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: hsl(var(--gold) / 0.2);
+  color: hsl(var(--navy-deep));
+}
